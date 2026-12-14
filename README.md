@@ -76,6 +76,21 @@ Modifier
 </details>
 
 <details>
+<summary><strong>Deferred padding</strong></summary>
+<br>
+
+Read animated state inside `deferredPadding` so changes can update layout without recomposing the caller.
+Reading `expansionProgress.value` in a `Modifier.padding` argument would also trigger recomposition.
+
+```kotlin
+Modifier.deferredPadding(
+    top = { lerp(0.dp, 16.dp, expansionProgress.value) }
+)
+```
+
+</details>
+
+<details>
 <summary><strong>Shake animation</strong></summary>
 <br>
 
