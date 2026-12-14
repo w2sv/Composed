@@ -24,6 +24,7 @@ rootProject.name = "composed"
 
 include(":composed-animation")
 include(":composed-core")
+include(":composed-layout")
 include(":composed-material3")
 include(":composed-navigation3")
 include(":playground")

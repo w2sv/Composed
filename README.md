@@ -193,6 +193,35 @@ reference for the complete behavior and limitations, or read the concise
 </details>
 
 <details>
+<summary><strong>Slot-based TLayout (Android)</strong></summary>
+<br>
+
+`TLayout` places a required central slot between optional leading and trailing slots. An optional below slot
+aligns with the central slot by default. Override individual anchors and add margins to adjust the spacing and
+alignment. This example extends the supporting content to the parent's end edge.
+
+```kotlin
+import com.w2sv.composed.layout.Margins
+import com.w2sv.composed.layout.TLayout
+
+TLayout(Modifier.fillMaxWidth()) {
+    leading { Icon(icon, contentDescription = null) }
+    central(margins = Margins(start = 8.dp, end = 8.dp)) {
+        Text("Notifications")
+    }
+    trailing { Switch(checked = enabled, onCheckedChange = onEnabledChange) }
+    below(
+        margins = Margins(top = 4.dp),
+        anchors = { defaults.copy(end = parent.end) }
+    ) {
+        Text("Get alerts for new messages.")
+    }
+}
+```
+
+</details>
+
+<details>
 <summary><strong>Snackbar launching</strong></summary>
 <br>
 
@@ -267,10 +296,14 @@ to hidden.
 |------------------------|------------------------------------------------------------------------------------|
 | `composed-animation`   | Reusable animation controllers, animated spacing layouts, and lazy-grid entrances. |
 | `composed-core`        | General-purpose Compose utilities. Contains also Android-only utilities.           |
+| `composed-layout`      | Slot-based `TLayout` with configurable ConstraintLayout anchors (Android).          |
 | `composed-material3`   | Utilities and extensions for Compose Material 3 layouts, drawers, and snackbars.   |
 | `composed-navigation3` | Type-safe back stacks and guarded navigation utilities for Navigation 3.           |
 
 ## 🚀 Installation
+
+Add `composed-layout` to an Android module or the `androidMain` dependencies of a multiplatform module.
+Include `google()` in your dependency repositories to resolve AndroidX ConstraintLayout.
 
 ### Inline
 
@@ -278,6 +311,7 @@ to hidden.
 dependencies {
     implementation("io.github.w2sv:composed-animation:<version>")
     implementation("io.github.w2sv:composed-core:<version>")
+    implementation("io.github.w2sv:composed-layout:<version>")
     implementation("io.github.w2sv:composed-material3:<version>")
     implementation("io.github.w2sv:composed-navigation3:<version>")
 }
@@ -292,6 +326,7 @@ w2sv-composed = "<version>"
 [libraries]
 w2sv-composed-animation = { module = "io.github.w2sv:composed-animation", version.ref = "w2sv-composed" }
 w2sv-composed-core = { module = "io.github.w2sv:composed-core", version.ref = "w2sv-composed" }
+w2sv-composed-layout = { module = "io.github.w2sv:composed-layout", version.ref = "w2sv-composed" }
 w2sv-composed-material3 = { module = "io.github.w2sv:composed-material3", version.ref = "w2sv-composed" }
 w2sv-composed-navigation3 = { module = "io.github.w2sv:composed-navigation3", version.ref = "w2sv-composed" }
 ```
@@ -302,6 +337,7 @@ w2sv-composed-navigation3 = { module = "io.github.w2sv:composed-navigation3", ve
 dependencies {
     implementation(libs.w2sv.composed.animation)
     implementation(libs.w2sv.composed.core)
+    implementation(libs.w2sv.composed.layout)
     implementation(libs.w2sv.composed.navigation3)
     implementation(libs.w2sv.composed.material3)
 }
