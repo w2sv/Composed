@@ -41,10 +41,6 @@ kotlin {
             }
         }
 
-        jvmTest.dependencies {
-            implementation(compose.desktop.currentOs)
-        }
-
         androidHostTest.dependencies {
             implementation(kotlin("test"))
             implementation(libs.jetbrains.compose.ui.test.junit4)

@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-
 plugins {
     id("w2sv.cmp")
     id("w2sv.kmp")
@@ -15,7 +13,6 @@ kotlin {
 
     jvm()
 
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         outputModuleName = "composed-playground"
         browser {
@@ -35,15 +32,9 @@ kotlin {
             implementation(libs.jetbrains.compose.runtime)
             implementation(libs.jetbrains.compose.foundation)
             implementation(libs.jetbrains.compose.material.icons.extended)
-            implementation(libs.jetbrains.compose.material3.expressive)
+            implementation(libs.jetbrains.compose.material3)
             implementation(libs.jetbrains.compose.ui)
             implementation(libs.oikvpqya.compose.fastscroller.core)
-        }
-
-        jvmMain.dependencies {
-            implementation(compose.desktop.currentOs) {
-                exclude(group = "org.jetbrains.compose.material", module = "material")
-            }
         }
 
         jvmTest.dependencies {

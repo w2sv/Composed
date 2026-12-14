@@ -3,7 +3,6 @@ package com.w2sv.composed.playground.shared
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -19,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.SettingsBackupRestore
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -170,6 +168,7 @@ internal fun ParameterSlider(
             modifier = Modifier.width(PlaygroundDefaults.SliderLabelWidth),
             style = MaterialTheme.typography.controlLabel
         )
+        @Suppress("DEPRECATION")
         Slider(
             value = value,
             onValueChange = onValueChange,
@@ -234,7 +233,6 @@ private fun <T> SampleConnectedButtonGroup(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun connectedButtonShapes(index: Int, lastIndex: Int): ToggleButtonShapes =
     when (index) {

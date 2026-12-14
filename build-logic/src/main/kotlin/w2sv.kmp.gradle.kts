@@ -6,7 +6,3 @@ plugins {
 ktlint {
     version.set(libs.version("ktlint"))
 }
-
-kotlin {
-    compilerOptions.freeCompilerArgs.addAll("-Xcontext-parameters", "-Xannotation-default-target=param-property")
-}
